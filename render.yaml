@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: form-bot-web
+    env: docker
+    plan: free
+    autoDeploy: true
+
+  - type: worker
+    name: form-bot-scheduler
+    env: docker
+    plan: free
+    autoDeploy: true
+    startCommand: "python scheduler.py"
